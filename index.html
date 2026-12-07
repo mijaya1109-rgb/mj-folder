@@ -58,7 +58,7 @@ footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:1
       <span class="status" id="status"><i></i><b id="statusText">영업 상태 확인 중</b></span>
       <h1>새벽에 구운 통밀 깜빠뉴</h1>
       <p>망원동 골목 4평 빵집. 전날 저녁에 반죽해 12시간 숙성하고, 새벽 4시부터 굽습니다. 첫 빵은 아침 7시 30분에 나옵니다.</p>
-      <div class="price">통밀 깜빠뉴 8,000원 <small>반 덩이 4,000원</small></div>
+      <div class="price">통밀 깜빠뉴 10,000원 <small>반 덩이 4,000원</small></div>
     </div>
     <img src="images/campagne.jpg" alt="밀가루가 뿌려진 둥근 통밀 깜빠뉴">
   </div>
@@ -67,7 +67,7 @@ footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:1
     <section>
       <h2>오늘의 빵</h2>
       <ul class="menu">
-        <li><span>통밀 깜빠뉴 (대표)</span><b>8,000원</b></li>
+        <li><span>통밀 깜빠뉴 (대표)</span><b>10,000원</b></li>
         <li><span>호밀 무화과 빵</span><b>6,500원</b></li>
         <li><span>우유 식빵</span><b>6,000원</b></li>
         <li><span>올리브 치아바타</span><b>4,500원</b></li>
@@ -111,7 +111,7 @@ footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:1
   var s=document.getElementById('status');
   document.getElementById('statusText').textContent = (day===0||day===1) ? '오늘은 쉬는 날이에요' : (open ? '지금 영업 중' : '지금은 영업 시간이 아니에요');
   if(open) s.classList.add('open');
-  var list=[['통밀 깜빠뉴','8,000원'],['호밀 무화과 빵','6,500원'],['우유 식빵','6,000원'],['올리브 치아바타','4,500원']];
+  var list=[['통밀 깜빠뉴','10,000원'],['호밀 무화과 빵','6,500원'],['우유 식빵','6,000원'],['올리브 치아바타','4,500원']];
   document.getElementById('pickBtn').onclick=function(){
     var p=list[Math.floor(Math.random()*list.length)];
     document.getElementById('pickText').textContent='오늘은 '+p[0]+' 어떠세요? '+p[1];

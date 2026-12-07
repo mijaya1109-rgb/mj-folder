@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀담 · 망원동 통밀 깜빠뉴 빵집</title>
+<style>
+:root{--bg:#FBF8F3;--ink:#2B1D14;--crust:#8A4B22;--glow:#E8862E;--line:#E9DFD2;--soft:#F3EADF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:17px;line-height:1.7;padding-bottom:84px}
+h1,h2,h3{font-family:"Noto Serif KR","Batang",serif;line-height:1.35;margin:0}
+img{display:block;width:100%;height:auto;border-radius:14px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Noto Serif KR",serif;font-size:24px;font-weight:700;color:var(--crust)}
+.topnav{display:none}
+main{max-width:1120px;margin:0 auto;padding:20px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--crust);font-size:15px}
+.status i{width:10px;height:10px;border-radius:50%;background:#B9A895}
+.status.open i{background:var(--glow)}
+.hero h1{font-size:30px;margin:14px 0 8px}
+.hero p{margin:0 0 16px}
+.price{font-size:22px;font-weight:700;color:var(--crust)}
+.price small{font-size:15px;color:var(--ink);font-weight:400}
+section{margin-top:36px}
+section h2{font-size:24px;margin-bottom:14px;color:var(--crust)}
+.menu li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);list-style:none}
+.menu{padding:0;margin:0}
+.pick{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pick button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--crust);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.pick p{margin:12px 0 0;font-size:19px;min-height:30px}
+.hours td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+.hours{border-collapse:collapse}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:700}
+.call{background:var(--crust);color:#fff}
+.way{background:#fff;color:var(--crust);border:1.5px solid var(--crust)}
+footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:14px}
+@media (min-width:1000px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .topnav{display:flex;gap:10px}
+  .topnav a{min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:700}
+  .heroWrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .hero h1{font-size:40px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">밀담</div>
+  <nav class="topnav"><a class="call" href="tel:020000000">전화하기</a><a class="way" href="#way">오시는 길</a></nav>
+</header>
+<main>
+  <div class="heroWrap">
+    <div class="hero">
+      <span class="status" id="status"><i></i><b id="statusText">영업 상태 확인 중</b></span>
+      <h1>새벽에 구운 통밀 깜빠뉴</h1>
+      <p>망원동 골목 4평 빵집. 전날 저녁에 반죽해 12시간 숙성하고, 새벽 4시부터 굽습니다. 첫 빵은 아침 7시 30분에 나옵니다.</p>
+      <div class="price">통밀 깜빠뉴 7,500원 <small>반 덩이 4,000원</small></div>
+    </div>
+    <img src="images/campagne.jpg" alt="밀가루가 뿌려진 둥근 통밀 깜빠뉴">
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>오늘의 빵</h2>
+      <ul class="menu">
+        <li><span>통밀 깜빠뉴 (대표)</span><b>7,500원</b></li>
+        <li><span>호밀 무화과 빵</span><b>6,500원</b></li>
+        <li><span>우유 식빵</span><b>6,000원</b></li>
+        <li><span>올리브 치아바타</span><b>4,500원</b></li>
+      </ul>
+      <div class="pick">
+        <button type="button" id="pickBtn">오늘 뭐 먹지?</button>
+        <p id="pickText"></p>
+      </div>
+    </section>
+    <section>
+      <h2>영업시간</h2>
+      <table class="hours">
+        <tr><td>화~금</td><td>07:30~15:00</td></tr>
+        <tr><td>토</td><td>08:00~15:00</td></tr>
+        <tr><td>일·월</td><td>쉼</td></tr>
+      </table>
+      <p>빵이 다 팔리면 일찍 닫습니다.</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>밀담의 아침</h2>
+    <div class="gallery">
+      <img src="images/oven.jpg" alt="불빛이 새어 나오는 화덕 오븐">
+      <img src="images/crumb.jpg" alt="자른 빵의 촉촉한 속살">
+    </div>
+  </section>
+
+  <section id="way">
+    <h2>오시는 길</h2>
+    <p>6호선 망원역 2번 출구에서 걸어서 6분<br>서울 마포구 망원동<br>전화 02-000-0000</p>
+  </section>
+</main>
+<footer>밀담 · 서울 마포구 망원동 · 02-000-0000 · 사진: Pexels</footer>
+<div class="bar"><a class="call" href="tel:020000000">전화하기</a><a class="way" href="#way">오시는 길</a></div>
+<script>
+(function(){
+  var d=new Date(), day=d.getDay(), m=d.getHours()*60+d.getMinutes(), open=false;
+  if(day>=2&&day<=5) open=m>=450&&m<900;
+  else if(day===6) open=m>=480&&m<900;
+  var s=document.getElementById('status');
+  document.getElementById('statusText').textContent = (day===0||day===1) ? '오늘은 쉬는 날이에요' : (open ? '지금 영업 중' : '지금은 영업 시간이 아니에요');
+  if(open) s.classList.add('open');
+  var list=[['통밀 깜빠뉴','7,500원'],['호밀 무화과 빵','6,500원'],['우유 식빵','6,000원'],['올리브 치아바타','4,500원']];
+  document.getElementById('pickBtn').onclick=function(){
+    var p=list[Math.floor(Math.random()*list.length)];
+    document.getElementById('pickText').textContent='오늘은 '+p[0]+' 어떠세요? '+p[1];
+  };
+})();
+</script>
+</body>
+</html>

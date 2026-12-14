@@ -4,75 +4,165 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>밀담 · 망원동 통밀 깜빠뉴 빵집</title>
+<script>
+// 동작 줄이기 설정이 꺼져 있을 때만 움직임 효과를 켭니다.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');}
+</script>
 <style>
-:root{--bg:#FBF8F3;--ink:#2B1D14;--crust:#8A4B22;--glow:#E8862E;--line:#E9DFD2;--soft:#F3EADF}
+:root{--bg:#FBF8F3;--ink:#2B1D14;--crust:#8A4B22;--glow:#E8862E;--line:#E9DFD2;--soft:#F3EADF;--ease:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:17px;line-height:1.7;padding-bottom:84px}
 h1,h2,h3{font-family:"Noto Serif KR","Batang",serif;line-height:1.35;margin:0}
 img{display:block;width:100%;height:auto;border-radius:14px}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:relative;z-index:2;background:var(--bg)}
 .logo{font-family:"Noto Serif KR",serif;font-size:24px;font-weight:700;color:var(--crust)}
+.logo span{display:inline-block}
 .topnav{display:none}
-main{max-width:1120px;margin:0 auto;padding:20px}
+main{max-width:1120px;margin:0 auto;padding:20px;overflow-x:clip}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--crust);font-size:15px}
 .status i{width:10px;height:10px;border-radius:50%;background:#B9A895}
 .status.open i{background:var(--glow)}
-.heroImg{aspect-ratio:4/5;object-fit:cover;object-position:center 55%}
+
+/* 첫 화면 + 배경 그림(패럴랙스) */
+.heroWrap{position:relative;isolation:isolate;padding:8px 0 12px}
+.heroBg{position:absolute;inset:-60px -40px -40px;z-index:-1;pointer-events:none}
+.heroBg div{position:absolute;inset:0;will-change:transform}
+.bgGlow{background:radial-gradient(42% 46% at 78% 30%,rgba(232,134,46,.20),transparent 70%),radial-gradient(36% 40% at 14% 78%,rgba(243,226,203,.9),transparent 72%)}
+.bgGrain svg{width:100%;height:100%}
+.heroImg{aspect-ratio:4/5;object-fit:cover;object-position:center 55%;box-shadow:0 18px 40px -24px rgba(43,29,20,.45)}
 .hero h1{font-size:30px;margin:14px 0 8px}
 .hero p{margin:0 0 16px}
 .price{font-size:22px;font-weight:700;color:var(--crust)}
 .price small{font-size:15px;color:var(--ink);font-weight:400}
+.count{margin:14px 0 0;font-size:17px}
+.count b{font-family:"Noto Serif KR",serif;font-size:30px;color:var(--crust);font-variant-numeric:tabular-nums;display:inline-block;min-width:3ch;text-align:right;margin-left:4px}
+.order{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin:18px 0 24px;padding:0 30px;border-radius:999px;background:var(--crust);color:#fff;font-size:18px;font-weight:700;text-decoration:none;box-shadow:0 10px 22px -12px rgba(138,75,34,.8);transition:background .2s,box-shadow .3s var(--ease)}
+.order span{display:inline-block}
+.order:hover{background:#7A411C;box-shadow:0 14px 26px -12px rgba(138,75,34,.9)}
+
 section{margin-top:36px}
 section h2{font-size:24px;margin-bottom:14px;color:var(--crust)}
-.menu li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);list-style:none}
-.menu{padding:0;margin:0}
+
+/* 메뉴 카드 */
+.menu{padding:0;margin:0;display:grid;gap:10px}
+.menu li{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(43,29,20,.04);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.menu li b{color:var(--crust)}
+@media (hover:hover){
+  .menu li:hover{transform:translateY(-4px);box-shadow:0 14px 26px -14px rgba(43,29,20,.35);border-color:#E2D2BF}
+}
+
 .pick{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .pick button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--crust);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 .pick p{margin:12px 0 0;font-size:19px;min-height:30px}
 .hours td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
 .hours{border-collapse:collapse}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+
+/* 흐르는 글자(마퀴) */
+.marquee{margin-top:48px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft);color:var(--crust);font-family:"Noto Serif KR",serif;font-size:22px;font-weight:700;white-space:nowrap}
+.marquee .track{display:flex;width:max-content}
+.marquee .track span{padding:14px 0}
+.marquee .track span::after{content:"·";padding:0 28px;color:var(--glow)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line);z-index:3}
 .bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:700}
 .call{background:var(--crust);color:#fff}
 .way{background:#fff;color:var(--crust);border:1.5px solid var(--crust)}
-footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:14px}
+footer{padding:20px;font-size:14px}
+
 @media (min-width:1000px){
   body{padding-bottom:0}
   .bar{display:none}
   .topnav{display:flex;gap:10px}
   .topnav a{min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:700}
-  .heroWrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+  .heroWrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:24px 0}
   .heroWrap .heroImg{order:-1}
   .hero h1{font-size:40px}
+  .order{margin-bottom:0}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .marquee{font-size:26px}
+}
+
+/* ---------- 움직임 (동작 줄이기가 꺼져 있을 때만) ---------- */
+/* 가게 이름: 커튼 걷히듯 드러나기 */
+.motion .logo span{animation:curtain 1.1s var(--ease) .15s both}
+@keyframes curtain{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* 첫 화면 사진: 서서히 나타나기 */
+.motion .heroImg{opacity:0;transform:scale(1.025);transition:opacity 1.4s ease,transform 1.8s var(--ease)}
+.motion .heroImg.in{opacity:1;transform:none}
+/* 메뉴 카드: 하나씩 차례로 */
+.motion .menu li{opacity:0;transform:translateY(14px)}
+.motion .menu.settled li{transition-delay:0s}
+.motion .menu.in li{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*110ms),transform .6s var(--ease) calc(var(--i)*110ms),box-shadow .35s var(--ease),border-color .35s}
+@media (hover:hover){
+  .motion .menu.in li:hover{transform:translateY(-4px);transition-delay:0s}
+}
+/* 마퀴 */
+.motion .marquee .track{animation:flow 34s linear infinite}
+.motion .marquee:hover .track{animation-play-state:paused}
+@keyframes flow{to{transform:translateX(-50%)}}
+/* 마그네틱 버튼 */
+.motion .order,.motion .order span{transition:transform .45s var(--ease),background .2s,box-shadow .3s var(--ease)}
+.motion .order.pull,.motion .order.pull span{transition:transform .12s linear,background .2s,box-shadow .3s var(--ease)}
+
+/* 동작 줄이기: 마퀴는 멈춘 채 한 줄로 */
+@media (prefers-reduced-motion: reduce){
+  .marquee{white-space:normal;text-align:center}
+  .marquee .track{width:auto;justify-content:center;flex-wrap:wrap}
+  .marquee .track [aria-hidden]{display:none}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="logo">밀담</div>
+  <div class="logo"><span>밀담 베이커리</span></div>
   <nav class="topnav"><a class="call" href="tel:020000000">전화하기</a><a class="way" href="#way">오시는 길</a></nav>
 </header>
 <main>
   <div class="heroWrap">
+    <div class="heroBg" aria-hidden="true">
+      <div class="bgGlow" data-speed="0.12"></div>
+      <div class="bgGrain" data-speed="0.3">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <g fill="#8A4B22" opacity=".13">
+            <ellipse cx="90" cy="120" rx="9" ry="4" transform="rotate(-30 90 120)"/>
+            <ellipse cx="210" cy="60" rx="7" ry="3" transform="rotate(20 210 60)"/>
+            <ellipse cx="540" cy="90" rx="8" ry="3.5" transform="rotate(-50 540 90)"/>
+            <ellipse cx="680" cy="40" rx="6" ry="2.6" transform="rotate(35 680 40)"/>
+            <ellipse cx="1120" cy="150" rx="9" ry="4" transform="rotate(-15 1120 150)"/>
+            <ellipse cx="1060" cy="420" rx="7" ry="3" transform="rotate(40 1060 420)"/>
+            <ellipse cx="1150" cy="600" rx="8" ry="3.5" transform="rotate(-35 1150 600)"/>
+            <ellipse cx="620" cy="660" rx="7" ry="3" transform="rotate(25 620 660)"/>
+            <ellipse cx="300" cy="640" rx="9" ry="4" transform="rotate(-20 300 640)"/>
+            <ellipse cx="40" cy="470" rx="7" ry="3" transform="rotate(50 40 470)"/>
+            <ellipse cx="560" cy="330" rx="5" ry="2.2" transform="rotate(-40 560 330)"/>
+          </g>
+          <g fill="#E8862E" opacity=".12">
+            <circle cx="160" cy="300" r="3"/><circle cx="460" cy="200" r="2.4"/><circle cx="880" cy="80" r="3"/>
+            <circle cx="980" cy="560" r="2.6"/><circle cx="420" cy="560" r="2.2"/><circle cx="760" cy="620" r="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
     <div class="hero">
       <span class="status" id="status"><i></i><b id="statusText">영업 상태 확인 중</b></span>
       <h1>새벽에 구운 통밀 깜빠뉴</h1>
       <p>망원동 골목 4평 빵집. 전날 저녁에 반죽해 12시간 숙성하고, 새벽 4시부터 굽습니다. 첫 빵은 아침 7시 30분에 나옵니다.</p>
       <div class="price">통밀 깜빠뉴 10,000원 <small>반 덩이 5,000원</small></div>
+      <p class="count">매일 아침 구운 빵 <b id="count" data-to="120">120</b>개</p>
+      <a class="order" id="orderBtn" href="tel:020000000"><span>주문하기</span></a>
     </div>
-    <img class="heroImg" src="images/hero.jpg" alt="밀가루를 뿌리고 십자 칼집을 낸 통밀 깜빠뉴와 잘라 놓은 빵 단면">
+    <img class="heroImg" id="heroImg" src="images/hero.jpg" alt="밀가루를 뿌리고 십자 칼집을 낸 통밀 깜빠뉴와 잘라 놓은 빵 단면">
   </div>
 
   <div class="two">
     <section>
       <h2>오늘의 빵</h2>
-      <ul class="menu">
-        <li><span>통밀 깜빠뉴 (대표)</span><b>10,000원</b></li>
-        <li><span>호밀 무화과 빵</span><b>6,500원</b></li>
-        <li><span>우유 식빵</span><b>6,000원</b></li>
-        <li><span>올리브 치아바타</span><b>4,500원</b></li>
+      <ul class="menu" id="menu">
+        <li style="--i:0"><span>통밀 깜빠뉴 (대표)</span><b>10,000원</b></li>
+        <li style="--i:1"><span>호밀 무화과 빵</span><b>6,500원</b></li>
+        <li style="--i:2"><span>우유 식빵</span><b>6,000원</b></li>
+        <li style="--i:3"><span>올리브 치아바타</span><b>4,500원</b></li>
       </ul>
       <div class="pick">
         <button type="button" id="pickBtn">오늘 뭐 먹지?</button>
@@ -103,7 +193,19 @@ footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:1
     <p>6호선 망원역 2번 출구에서 걸어서 6분<br>서울 마포구 망원동<br>전화 02-000-0000</p>
   </section>
 </main>
-<footer>밀담 · 서울 마포구 망원동 · 02-000-0000 · 사진: Pexels</footer>
+<div class="marquee">
+  <div class="track">
+    <span>통밀 깜빠뉴</span><span>소금빵</span><span>크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+    <span aria-hidden="true">통밀 깜빠뉴</span><span aria-hidden="true">소금빵</span><span aria-hidden="true">크루아상</span>
+  </div>
+</div>
+<footer>밀담 베이커리 · 서울 마포구 망원동 · 02-000-0000 · 사진: Pexels</footer>
 <div class="bar"><a class="call" href="tel:020000000">전화하기</a><a class="way" href="#way">오시는 길</a></div>
 <script>
 (function(){
@@ -118,6 +220,65 @@ footer{margin-top:40px;padding:20px;border-top:1px solid var(--line);font-size:1
     var p=list[Math.floor(Math.random()*list.length)];
     document.getElementById('pickText').textContent='오늘은 '+p[0]+' 어떠세요? '+p[1];
   };
+})();
+
+// ---------- 움직임 효과 (동작 줄이기가 켜져 있으면 아무것도 하지 않음) ----------
+(function(){
+  if(!document.documentElement.classList.contains('motion')) return;
+
+  // 1) 첫 화면 사진 페이드 인
+  var img=document.getElementById('heroImg');
+  function showImg(){ requestAnimationFrame(function(){ img.classList.add('in'); }); }
+  if(img.complete) showImg(); else { img.addEventListener('load',showImg); img.addEventListener('error',showImg); }
+
+  // 2) 메뉴 카드 차례로, 3) 숫자 카운트업 — 화면에 보일 때 시작
+  var menu=document.getElementById('menu');
+  var num=document.getElementById('count'), to=+num.dataset.to;
+  num.textContent='0';
+  function countUp(){
+    var start=null, dur=1600;
+    function step(t){
+      if(!start) start=t;
+      var p=Math.min((t-start)/dur,1), e=1-Math.pow(1-p,3);
+      num.textContent=Math.round(to*e);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        if(en.target===menu){ menu.classList.add('in'); setTimeout(function(){ menu.classList.add('settled'); },1200); } else countUp();
+        io.unobserve(en.target);
+      });
+    },{threshold:.25});
+    io.observe(menu); io.observe(num);
+  } else { menu.classList.add('in'); num.textContent=to; }
+
+  // 4) 배경 그림 패럴랙스 — 휴대폰에서는 더 약하게
+  var layers=[].slice.call(document.querySelectorAll('.heroBg [data-speed]'));
+  var k=window.matchMedia('(min-width:1000px)').matches?1:.6, ticking=false;
+  function para(){
+    var y=window.scrollY;
+    if(y<1200) layers.forEach(function(l){ l.style.transform='translate3d(0,'+(y*l.dataset.speed*k).toFixed(1)+'px,0)'; });
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(para); } },{passive:true});
+
+  // 5) 마그네틱 '주문하기' 버튼 — 마우스가 있는 기기에서만
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var btn=document.getElementById('orderBtn'), label=btn.firstElementChild;
+    btn.addEventListener('mousemove',function(e){
+      var r=btn.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2);
+      btn.classList.add('pull');
+      btn.style.transform='translate('+(x*.25).toFixed(1)+'px,'+(y*.35).toFixed(1)+'px)';
+      label.style.transform='translate('+(x*.1).toFixed(1)+'px,'+(y*.12).toFixed(1)+'px)';
+    });
+    btn.addEventListener('mouseleave',function(){
+      btn.classList.remove('pull'); btn.style.transform=''; label.style.transform='';
+    });
+  }
 })();
 </script>
 </body>
